@@ -1,0 +1,13 @@
+{
+  "name": "AI Bit",
+  "short_name": "AI Bit",
+  "description": "Your daily AI news companion",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f5fa",
+  "theme_color": "#6250cf",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

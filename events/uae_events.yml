@@ -1,0 +1,45 @@
+# Major AI events in the UAE, kept by hand.
+#
+# These organisers publish no feed, and AI Bit does not scrape web pages, so the
+# list is checked and updated by a person. Only facts are stored: the name, the
+# dates, the place and a link to the organiser's own page. An entry is added only
+# when the organiser has announced the dates. Each event leaves the app by itself
+# once its start date has passed.
+#
+# Last checked: 2026-12-04
+
+- title: GITEX Global
+  year: 2026
+  full_name: technology, AI and startup show
+  link: https://www.gitex.com/
+  date: 7-11 December 2026 (summit 7 December, expo 8-11 December at Expo City Dubai)
+  start: 2026-12-07
+  city: Dubai
+  country: UAE
+
+- title: AI in Dubai Conference
+  year: 2027
+  full_name: opening day at Zayed University
+  link: https://aidubaiconference.com/
+  date: from 19 January 2027
+  start: 2027-01-19
+  city: Dubai
+  country: UAE
+
+- title: World AI Expo Dubai
+  year: 2027
+  full_name: conference and exhibition at Millennium Plaza Downtown
+  link: https://worldaiexpo.io/event-details/
+  date: 7-8 April 2027
+  start: 2027-04-07
+  city: Dubai
+  country: UAE
+
+- title: Ai Everything Abu Dhabi
+  year: 2027
+  full_name: AI expo and summit at ADNEC Centre
+  link: https://aieverythingabudhabi.com/
+  date: 11-12 May 2027
+  start: 2027-05-11
+  city: Abu Dhabi
+  country: UAE

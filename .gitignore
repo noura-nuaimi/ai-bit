@@ -1,0 +1,10 @@
+.env
+.venv/
+/data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Evaluation: keep the sheets and results, not the working database
+evaluation/data/*.sqlite3

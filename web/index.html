@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#6250cf">
+<title>AIbit — Your AI News Companion</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AIbit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="original.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-banner">
+  <strong>AIbit</strong>
+  <nav class="date-nav" aria-label="Edition date">
+    <button id="prev-day" class="theme-toggle" aria-label="Previous edition">◀</button>
+    <button id="edition-date" class="date-button" title="Open the calendar">&nbsp;</button>
+    <button id="next-day" class="theme-toggle" aria-label="Next edition">▶</button>
+  </nav>
+  <div class="top-actions">
+    <button id="theme-btn" class="theme-toggle" aria-label="Switch between light and dark">🌙</button>
+  </div>
+</div>
+
+<div id="root">
+<div id="game-screen" class="screen active">
+  <div class="left-panel">
+    <div class="player-header">
+      <div>
+        <div class="player-name" id="player-name-display">READER</div>
+        <div class="player-streak" id="streak-display"><span class="em">🔥</span> 0 day streak</div>
+      </div>
+      <button id="settings-btn" class="gear-btn" aria-label="Settings" title="Settings">⚙️</button>
+    </div>
+    <div class="xp-section">
+      <div class="xp-label"><span>XP</span><span id="xp-text">0</span></div>
+      <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar" style="width:0%"></div></div>
+    </div>
+    <div class="pet-container">
+      <div class="pet-name" id="pet-name">AIBIT</div>
+      <div class="pet-level-badge" id="pet-level">LVL 1</div>
+      <canvas id="pet-canvas" width="64" height="64" style="image-rendering:pixelated;width:80px;height:80px;"></canvas>
+      <div style="font-family:'Press Start 2P',monospace;font-size:.55rem;color:var(--text2);text-align:center;line-height:2;" id="pet-stage-name">BABY</div>
+      <div class="bit-status" id="bit-status" aria-live="polite"></div>
+      <div class="pet-stats">
+        <div class="stat-item"><span class="stat-label">LEVEL</span><span class="stat-val" id="stat-level">1</span></div>
+        <div class="stat-item"><span class="stat-label">TOTAL XP</span><span class="stat-val" id="stat-xp">0</span></div>
+        <div class="stat-item"><span class="stat-label">READ</span><span class="stat-val" id="stat-read">0</span></div>
+        <div class="stat-item"><span class="stat-label">STREAK</span><span class="stat-val" id="stat-streak">0</span></div>
+      </div>
+      <button class="growth-link" id="growth-btn">See how Bit grows</button>
+      <button class="growth-link" id="rewards-btn">🏆 Rewards</button>
+    </div>
+    <div>
+      <div class="section-title">▸ LAST 7 DAYS</div>
+      <div class="streak-dots" id="streak-dots"></div>
+    </div>
+    <div>
+      <div class="section-title">▸ TODAY'S GOALS</div>
+      <div id="daily-checklist">
+        <div class="checklist-item" data-goal="login"><div class="check-box"></div><div class="check-label">Daily visit (+5 XP)</div></div>
+        <div class="checklist-item" data-goal="read3"><div class="check-box"></div><div class="check-label">Read 3 stories</div></div>
+        <div class="checklist-item" data-goal="cats3"><div class="check-box"></div><div class="check-label">Read from 3 categories</div></div>
+        <div class="checklist-item" data-goal="quiz1"><div class="check-box"></div><div class="check-label">Solve 1 quiz</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="news-header">
+      <div class="news-title">Your daily AI briefing</div>
+    </div>
+    <div class="edition-notice" id="edition-notice" hidden>
+      <span id="edition-notice-text"></span>
+      <button class="feature-button primary" id="daily-update-button" hidden>↻ Collect today's news</button>
+    </div>
+    <div class="feed-view-controls" role="group" aria-label="Feed view">
+      <span class="feed-view-label">Browse</span>
+      <button class="cat-btn active" data-cat="foryou">✨ For you</button>
+      <button class="cat-btn" data-cat="all">All news</button>
+      <button class="filter-btn" id="unread-filter" aria-pressed="false">Unread</button>
+    </div>
+    <div class="categories-nav" aria-label="News categories">
+      <button class="cat-btn" data-cat="trends"><span class="em">🔬</span> AI Trends</button>
+      <button class="cat-btn" data-cat="tools"><span class="em">🛠</span> Top Tools</button>
+      <button class="cat-btn" data-cat="enterprise"><span class="em">🏢</span> Enterprise AI</button>
+      <button class="cat-btn" data-cat="global"><span class="em">🌍</span> Global AI News</button>
+      <button class="cat-btn" data-cat="events"><span class="em">📅</span> AI Events</button>
+      <button class="cat-btn" data-cat="research"><span class="em">📄</span> Research &amp; Papers</button>
+      <button class="cat-btn" data-cat="arabworld"><span class="em">🌙</span> AI in Arab World</button>
+    </div>
+    <div id="news-area"></div>
+  </div>
+</div>
+
+<div id="quiz-modal">
+  <div class="quiz-box">
+    <div class="quiz-category" id="quiz-category"></div>
+    <div class="quiz-question" id="quiz-question"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <p class="quiz-evidence" id="quiz-evidence"></p>
+    <button class="pixel-btn secondary" style="font-size:.42rem;" id="quiz-close">CLOSE ✕</button>
+  </div>
+</div>
+
+<div id="levelup-modal">
+  <div class="modal-box">
+    <div class="modal-title" id="levelup-title">⭐ LEVEL UP! ⭐</div>
+    <canvas id="modal-pet" width="80" height="80" style="image-rendering:pixelated;width:80px;height:80px;margin:0 auto 1rem;display:block;"></canvas>
+    <div class="modal-body" id="modal-body">Your AIbit evolved!</div>
+    <button class="pixel-btn" id="levelup-close">AWESOME! ▶</button>
+  </div>
+</div>
+
+<dialog id="feature-dialog" class="feature-dialog" aria-labelledby="feature-dialog-title"></dialog>
+
+<nav class="mobile-nav" aria-label="Main navigation">
+  <button class="active" data-view="feed" aria-label="News feed">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg>
+  </button>
+  <button data-view="bit" aria-label="My Bit">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3"/><circle cx="12" cy="2.6" r=".9"/><path d="M6 12.5a6 6 0 0 1 12 0v3.2A4.3 4.3 0 0 1 13.7 20h-3.4A4.3 4.3 0 0 1 6 15.700z"/><path d="M9.6 12.2v1.2M14.400 12.2v1.2M10.300 16.200c1 .7 2.400.7 3.400 0"/></svg>
+  </button>
+</nav>
+<div id="toast-container"></div>
+</div>
+
+<script src="bit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
