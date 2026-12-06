@@ -99,8 +99,8 @@ def feed_text(value: str | None) -> str:
 LEAD_WORDS = 50
 
 # Topics AI Bit does not show, whatever the source. The app is a learning tool that
-# is shared with classmates and friends, so stories about sexual content, abuse or
-# self-harm are left out even when they are genuine AI news.
+# is shared with classmates and friends, so stories unsuited to that audience are
+# left out even when they are genuine AI news.
 BLOCKED_TOPICS = re.compile(
     r"\b(nudif\w*|nud(e|es|ity)|porn\w*|sexual\w*|sex|sexting|sextortion|explicit (image|images|content|material)|"
     r"intimate (image|images)|child abuse|csam|rape|suicid\w*|self[- ]harm|escort)\b", re.IGNORECASE)
@@ -321,11 +321,17 @@ def http_fetch(url: str) -> bytes:
 
 
 def select_items(items: list[Item], source: Source, now: datetime,
-                 window_days: int, limit: int) -> list[Item]:
-    """Apply the date window, the AI filter and the per-source limit."""
+                 window_days: int, limit: int, known: frozenset | set = frozenset()) -> list[Item]:
+    """Apply the date window, the AI filter and the per-source limit.
+
+    `known` holds the ids of stories an earlier edition already showed. They are left
+    out before the limit is applied, so a source that published nothing new today (arXiv
+    at the weekend) still offers its next unused items from the last seven days."""
     earliest = now - timedelta(days=window_days)
     kept = []
     for item in items:
+        if item.id in known and not item.is_event:
+            continue          # events stay: the edition decides whether one may be shown again
         if item.is_event:
             if item.published < now - timedelta(days=1):
                 continue          # the event has passed
@@ -351,7 +357,8 @@ def select_items(items: list[Item], source: Source, now: datetime,
 
 
 def collect(sources: list[Source], now: datetime, window_days: int = 7, limit: int = 6,
-            fetch: Callable[[str], bytes] = http_fetch) -> tuple[list[Item], list[SourceReport]]:
+            fetch: Callable[[str], bytes] = http_fetch,
+            known: frozenset | set = frozenset()) -> tuple[list[Item], list[SourceReport]]:
     """Read every enabled source once. One failing source never stops the others."""
     all_items: dict[str, Item] = {}
     reports = []
@@ -380,7 +387,7 @@ def collect(sources: list[Source], now: datetime, window_days: int = 7, limit: i
                 # The dated question gave nothing (arXiv sometimes answers with an empty
                 # list): ask for the newest items instead; the date window is applied below.
                 found.extend(PARSERS[source.access_type](fetch(fallback), source))
-            kept = select_items(found, source, now, window_days, limit)
+            kept = select_items(found, source, now, window_days, limit, known)
             if source.access_type == "huggingface":
                 add_model_descriptions(kept, fetch)
             for item in kept:

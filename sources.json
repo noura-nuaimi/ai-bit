@@ -4,7 +4,7 @@
     "name": "arXiv",
     "region": "International",
     "access_type": "arxiv",
-    "endpoint": "https://export.arxiv.org/api/query?search_query=%28cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL%29+AND+submittedDate:[{from}+TO+{to}]&sortBy=submittedDate&sortOrder=descending&max_results=20",
+    "endpoint": "https://export.arxiv.org/api/query?search_query=%28cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL%29+AND+submittedDate:[{from}+TO+{to}]&sortBy=submittedDate&sortOrder=descending&max_results=50",
     "access_evidence": "https://info.arxiv.org/help/api/tou.html",
     "licence": "CC0 1.0 (metadata)",
     "reuse_evidence": "https://info.arxiv.org/help/api/tou.html",
@@ -18,7 +18,7 @@
     "fixed_category": "research",
     "notes": "API terms allow retrieving, storing and transforming descriptive metadata, including abstracts. Full papers are never downloaded. One request per run respects the limit of one request every three seconds.",
     "params": {
-      "fallback_endpoint": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=20"
+      "fallback_endpoint": "https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=50"
     }
   },
   {
@@ -26,7 +26,7 @@
     "name": "arXiv (Arabic-language AI)",
     "region": "Arab world",
     "access_type": "arxiv",
-    "endpoint": "https://export.arxiv.org/api/query?search_query=all:arabic+AND+%28cat:cs.CL+OR+cat:cs.AI%29+AND+submittedDate:[{from}+TO+{to}]&sortBy=submittedDate&sortOrder=descending&max_results=10",
+    "endpoint": "https://export.arxiv.org/api/query?search_query=all:arabic+AND+%28cat:cs.CL+OR+cat:cs.AI%29+AND+submittedDate:[{from}+TO+{to}]&sortBy=submittedDate&sortOrder=descending&max_results=25",
     "access_evidence": "https://info.arxiv.org/help/api/tou.html",
     "licence": "CC0 1.0 (metadata)",
     "reuse_evidence": "https://info.arxiv.org/help/api/tou.html",
@@ -40,7 +40,7 @@
     "fixed_category": "arabworld",
     "notes": "Same terms as arXiv. Research on Arabic-language AI gives the Arab World category material that may be summarised and quizzed.",
     "params": {
-      "fallback_endpoint": "https://export.arxiv.org/api/query?search_query=all:arabic+AND+%28cat:cs.CL+OR+cat:cs.AI%29&sortBy=submittedDate&sortOrder=descending&max_results=10"
+      "fallback_endpoint": "https://export.arxiv.org/api/query?search_query=all:arabic+AND+%28cat:cs.CL+OR+cat:cs.AI%29&sortBy=submittedDate&sortOrder=descending&max_results=25"
     }
   },
   {
@@ -138,7 +138,7 @@
     "allow_summary": true,
     "allow_quiz": true,
     "allow_external_model": true,
-    "needs_ai_filter": false,
+    "needs_ai_filter": true,
     "notes": "GOV.UK content may be reused under the OGL unless stated otherwise. The keyword search also returns unrelated announcements, so the AI filter is applied. The address is already a GOV.UK search for \"artificial intelligence\", so its results are not filtered a second time.",
     "categories": [
       "global"

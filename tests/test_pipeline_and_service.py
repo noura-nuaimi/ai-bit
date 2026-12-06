@@ -368,8 +368,8 @@ def test_a_thin_category_is_spread_over_several_days_and_never_repeats(settings)
     from datetime import timedelta
     from aibit.collector import Item
     from aibit.pipeline import choose_for_edition
-    source = make_source(id="gov", fixed_category="global")
-    waiting = [(Item("gov", f"Story {n}", f"https://example.org/{n}", NOW - timedelta(hours=n), "AI"), source, "global", False, None)
+    source = make_source(id="gov", fixed_category="trends")
+    waiting = [(Item("gov", f"Story {n}", f"https://example.org/{n}", NOW - timedelta(hours=n), "AI"), source, "trends", False, None)
                for n in range(6)]
     shown_per_day = []
     for _ in range(4):
@@ -379,3 +379,35 @@ def test_a_thin_category_is_spread_over_several_days_and_never_repeats(settings)
     assert shown_per_day == [2, 2, 1, 1]                               # no day is empty while stories are waiting
     busy = [(Item("s", f"T{n}", f"https://example.org/b{n}", NOW, "AI"), make_source(id=f"s{n}"), "tools", False, None) for n in range(30)]
     assert len(choose_for_edition(busy, 5, spread_days=3)) == 5       # a busy category still shows five
+
+
+def test_global_news_is_spread_thinner_because_its_sources_publish_rarely():
+    from datetime import timedelta
+    from aibit.collector import Item
+    from aibit.pipeline import choose_for_edition
+    source = make_source(id="gov", fixed_category="global")
+    waiting = [(Item("gov", f"Story {n}", f"https://example.org/{n}", NOW - timedelta(hours=n), "AI"), source, "global", False, None)
+               for n in range(6)]
+    shown_per_day = []
+    for _ in range(6):
+        today = choose_for_edition(waiting, 5, spread_days=3)
+        shown_per_day.append(len(today))
+        waiting = [c for c in waiting if c not in today]
+    assert shown_per_day == [1, 1, 1, 1, 1, 1]                        # six stories last six days
+
+
+def test_an_edition_without_a_new_event_repeats_the_closest_upcoming_ones(storage, embedder, settings):
+    """Events are shown once, but the Events tab is never empty while an event is still ahead."""
+    from datetime import timedelta
+    from aibit.sources import load_sources
+    events = [s for s in load_sources() if s.id == "uae-events"]
+    per_day = []
+    for day in range(5):
+        report = build_edition(NOW + timedelta(days=day), settings, storage, embedder, events, call=lambda p, s: GOOD_ANSWER)
+        per_day.append(report["per_category"].get("events", 0))
+    assert per_day[0] == 4                          # all four are new on the first day (the test settings do not spread)
+    assert all(1 <= count <= 2 for count in per_day[1:])     # later editions repeat the closest ones instead of being empty
+    dates = storage.edition_dates()
+    assert len(storage.stories_for(dates[0])) == 4  # the first edition still has its own cards
+    last = storage.stories_for(dates[-1])
+    assert last and all(s["id"].endswith(dates[-1]) for s in last)

@@ -1,0 +1,245 @@
+{
+  "run": {
+    "date": "2026-12-06",
+    "model": "openai:gpt-6-luna",
+    "prompt": "summary_quiz_v2",
+    "stories": 76,
+    "ai_summaries": 22,
+    "quizzes_shown": 22
+  },
+  "automatic": {
+    "evidence_quote_found_in_source": {
+      "count": 22,
+      "total": 22,
+      "rate": 1.0,
+      "ci95": [
+        0.851,
+        1.0
+      ]
+    },
+    "quizzes_withheld_by_the_validator": {
+      "count": 0,
+      "total": 22,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.149
+      ]
+    },
+    "model_calls_that_failed": {
+      "count": 0,
+      "total": 22,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.149
+      ]
+    }
+  },
+  "summaries_faithful": {
+    "count": 22,
+    "total": 22,
+    "rate": 1.0,
+    "ci95": [
+      0.851,
+      1.0
+    ]
+  },
+  "quizzes_valid": {
+    "count": 22,
+    "total": 22,
+    "rate": 1.0,
+    "ci95": [
+      0.851,
+      1.0
+    ]
+  },
+  "classifier": {
+    "model": {
+      "count": 57,
+      "total": 76,
+      "rate": 0.75,
+      "ci95": [
+        0.642,
+        0.834
+      ]
+    },
+    "keyword_baseline": {
+      "count": 29,
+      "total": 76,
+      "rate": 0.3815789473684211,
+      "ci95": [
+        0.281,
+        0.494
+      ]
+    },
+    "confusion": {
+      "arabworld": {
+        "arabworld": 10
+      },
+      "enterprise": {
+        "tools": 4,
+        "enterprise": 6,
+        "trends": 3
+      },
+      "tools": {
+        "tools": 10,
+        "trends": 1
+      },
+      "global": {
+        "enterprise": 1,
+        "global": 5
+      },
+      "trends": {
+        "tools": 1,
+        "enterprise": 3,
+        "trends": 11,
+        "global": 1
+      },
+      "research": {
+        "research": 15,
+        "arabworld": 5
+      }
+    }
+  },
+  "simulated_readers": null,
+  "pilot": {
+    "readers": [
+      {
+        "reader": "R1",
+        "task_seconds": 37,
+        "task_categories": 3,
+        "useful_for_you": 3,
+        "useful_newest": 4,
+        "difference": -1,
+        "answers": {
+          "quizzes": 5,
+          "easy": 5,
+          "again": 5,
+          "summaries": 5
+        }
+      },
+      {
+        "reader": "R2",
+        "task_seconds": 153,
+        "task_categories": 3,
+        "useful_for_you": 3,
+        "useful_newest": 4,
+        "difference": -1,
+        "answers": {
+          "quizzes": 5,
+          "easy": 5,
+          "again": 5,
+          "summaries": 5
+        }
+      },
+      {
+        "reader": "R3",
+        "task_seconds": 164,
+        "task_categories": 3,
+        "useful_for_you": 6,
+        "useful_newest": 6,
+        "difference": 0,
+        "answers": {
+          "quizzes": 5,
+          "easy": 5,
+          "again": 5,
+          "summaries": 5
+        }
+      },
+      {
+        "reader": "R4",
+        "task_seconds": 40,
+        "task_categories": 3,
+        "useful_for_you": 4,
+        "useful_newest": 2,
+        "difference": 2,
+        "answers": {
+          "quizzes": 4,
+          "easy": 4,
+          "again": 5,
+          "summaries": 4
+        }
+      },
+      {
+        "reader": "R5",
+        "task_seconds": 169,
+        "task_categories": 3,
+        "useful_for_you": 5,
+        "useful_newest": 4,
+        "difference": 1,
+        "answers": {
+          "quizzes": 5,
+          "easy": 5,
+          "again": 4,
+          "summaries": 4
+        }
+      },
+      {
+        "reader": "R6",
+        "task_seconds": 32,
+        "task_categories": 3,
+        "useful_for_you": 6,
+        "useful_newest": 6,
+        "difference": 0,
+        "answers": {
+          "quizzes": 5,
+          "easy": 5,
+          "again": 5,
+          "summaries": 5
+        }
+      },
+      {
+        "reader": "R7",
+        "task_seconds": 53,
+        "task_categories": 3,
+        "useful_for_you": 4,
+        "useful_newest": 2,
+        "difference": 2,
+        "answers": {
+          "quizzes": 5,
+          "easy": 5,
+          "again": 4,
+          "summaries": 5
+        }
+      },
+      {
+        "reader": "R8",
+        "task_seconds": 173,
+        "task_categories": 3,
+        "useful_for_you": 5,
+        "useful_newest": 5,
+        "difference": 0,
+        "answers": {
+          "quizzes": 5,
+          "easy": 4,
+          "again": 4,
+          "summaries": 5
+        }
+      }
+    ],
+    "task": {
+      "within_5_minutes": {
+        "count": 8,
+        "total": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      },
+      "median_seconds": 103.0
+    },
+    "for_you": {
+      "mean_difference": 0.38,
+      "readers_with_at_least_one_more": 3,
+      "readers": 8
+    },
+    "questions_mean_1_to_5": {
+      "quizzes": 4.9,
+      "easy": 4.8,
+      "again": 4.6,
+      "summaries": 4.8
+    }
+  }
+}

@@ -1,7 +1,5 @@
 """The evaluation's arithmetic, checked against values worked out by hand."""
-import pytest
-
-from evaluation.stats import cohen_kappa, rate, wilson_interval
+from evaluation.stats import rate, wilson_interval
 
 
 def test_wilson_interval_matches_known_values():
@@ -10,14 +8,6 @@ def test_wilson_interval_matches_known_values():
     assert wilson_interval(0, 0) == (0.0, 0.0)
     low, high = wilson_interval(5, 5)
     assert high == 1.0 and round(low, 2) == 0.57                    # five out of five still leaves a wide range
-
-
-def test_cohen_kappa():
-    assert cohen_kappa([True, True, False, False], [True, True, False, False]) == 1.0
-    assert cohen_kappa([True, False, True, False], [True, True, False, False]) == 0.0
-    assert cohen_kappa([True, True, True], [True, True, True]) == 1.0
-    with pytest.raises(AssertionError):
-        cohen_kappa([True], [True, False])
 
 
 def test_rate_reports_count_share_and_interval():

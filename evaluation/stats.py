@@ -12,16 +12,6 @@ def wilson_interval(successes: int, total: int, z: float = 1.96) -> tuple[float,
     return max(0.0, centre - half), min(1.0, centre + half)
 
 
-def cohen_kappa(first: list, second: list) -> float:
-    """Agreement between two raters beyond what chance would give (1 = perfect, 0 = chance)."""
-    assert len(first) == len(second) and first, "both raters must label the same items"
-    total = len(first)
-    observed = sum(a == b for a, b in zip(first, second)) / total
-    expected = sum((first.count(label) / total) * (second.count(label) / total)
-                   for label in set(first) | set(second))
-    return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
-
-
 def rate(successes: int, total: int) -> dict:
     """A proportion with its interval, ready to print."""
     low, high = wilson_interval(successes, total)

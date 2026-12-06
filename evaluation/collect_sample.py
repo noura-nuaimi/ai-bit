@@ -9,8 +9,7 @@ hand-picked: every story the run produced goes into the sheets.
 
 It writes, in evaluation/data/:
   items.json            everything the scoring step needs (also the model's category and the baseline's)
-  labels_rater1.csv     for the first person to fill in
-  labels_rater2.csv     the same sheet for the second person
+  labels.csv            the labelling sheet to fill in
 """
 import csv
 import json
@@ -18,7 +17,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
-from aibit import generator
+from aibit import generator, pipeline
 from aibit.classifier import keyword_category
 from aibit.config import get_settings
 from aibit.db import Storage
@@ -39,12 +38,16 @@ def main() -> None:
     database = DATA / "evaluation.sqlite3"
     if database.exists():
         database.unlink()                                  # always a fresh, complete run
-    settings = replace(get_settings(), data_dir=DATA, max_per_category=SAMPLE_PER_CATEGORY)
+    # A normal edition takes six items per source and spreads thin categories over several days.
+    # The evaluation takes everything the sources offer today, so the sample is large enough to judge.
+    settings = replace(get_settings(), data_dir=DATA, max_per_category=SAMPLE_PER_CATEGORY,
+                       max_per_source=SAMPLE_PER_CATEGORY, spread_days=1)
+    pipeline.SUMMARY_SOURCE_CAP = SAMPLE_PER_CATEGORY      # as many summarised stories as the sources offer
     generator.set_prompt_override(None)                    # the evaluation always uses the prompt file
     storage = Storage(database)
     embedder = MiniLMEmbedder(settings.embedding_model)
 
-    # Keep the exact text the model was shown, so the raters judge against the same text.
+    # Keep the exact text the model was shown, so the rating is made against the same text.
     shown: dict[str, str] = {}
     real_call = generator.PROVIDERS.get(settings.llm_provider)
 
@@ -76,8 +79,8 @@ def main() -> None:
          "embedding_model": settings.embedding_model, "report": {k: v for k, v in report.items() if k != "sources"},
          "categories": CATEGORIES, "items": items}, indent=2, ensure_ascii=False))
 
-    for rater in (1, 2):
-        with open(DATA / f"labels_rater{rater}.csv", "w", newline="", encoding="utf-8-sig") as handle:
+    for sheet in ("labels.csv",):
+        with open(DATA / sheet, "w", newline="", encoding="utf-8-sig") as handle:
             writer = csv.writer(handle)
             writer.writerow(SHEET_COLUMNS)
             for item in items:
@@ -97,7 +100,7 @@ def main() -> None:
     summaries = sum(i["brief_origin"] == "model" for i in items)
     quizzes = sum(bool(i["question"]) for i in items)
     print(f"Edition {report['date']}: {len(items)} stories, {summaries} AI summaries, {quizzes} quizzes.")
-    print(f"Sheets written to {DATA}/labels_rater1.csv and labels_rater2.csv")
+    print(f"Sheet written to {DATA}/labels.csv")
     print("Categories to use in the correct_category column:", ", ".join(CATEGORIES))
 
 

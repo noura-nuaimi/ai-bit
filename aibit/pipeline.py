@@ -87,6 +87,12 @@ def make_story(item: Item, source: Source, category: str, needs_review: bool, ve
     return story
 
 
+SUMMARY_SOURCE_CAP = 3     # stories per open-licence source in an edition's first pass
+# Categories whose permitted sources publish rarely are spread over more editions.
+SLOW_CATEGORIES = {"global": 6}
+REPEATED_EVENTS = 2        # shown again when an edition would otherwise have no event
+
+
 def choose_for_edition(candidates: list[tuple], per_category: int, spread_days: int = 1) -> list[tuple]:
     """Keep at most `per_category` stories per category.
 
@@ -110,14 +116,15 @@ def choose_for_edition(candidates: list[tuple], per_category: int, spread_days: 
             pool.sort(key=lambda c: c[0].published)                # the closest date first
         else:
             pool.sort(key=lambda c: (richness(c[1]), c[0].published), reverse=True)
-        limit = min(per_category, max(1, math.ceil(len(pool) / spread_days)))
+        days = max(spread_days, SLOW_CATEGORIES.get(category, 1)) if spread_days > 1 else 1
+        limit = min(per_category, max(1, math.ceil(len(pool) / days)))
         picked, per_source = [], {}
         for candidate in pool:                                   # first pass: a few per source
             if category == "events":
                 break                                            # events: simply the closest dates
             # First pass: a few per source, so one busy feed cannot fill a tab. Sources whose
             # licence allows a summary and quiz may give three, the others two.
-            most = 3 if candidate[1].allow_summary else 2
+            most = SUMMARY_SOURCE_CAP if candidate[1].allow_summary else 2
             if len(picked) < limit and per_source.get(candidate[1].id, 0) < most:
                 picked.append(candidate)
                 per_source[candidate[1].id] = per_source.get(candidate[1].id, 0) + 1
@@ -136,9 +143,13 @@ def build_edition(now: datetime, settings: Settings, storage: Storage, embedder:
     if storage.edition_exists(date):
         return {"date": date, "created": False, "stories": len(storage.stories_for(date))}
 
-    items, reports = collect(sources, now, settings.window_days, settings.max_per_source, fetch)
-    known = storage.known_story_ids()
-    items = [item for item in items if item.id not in known]      # never repeat an earlier story
+    known = set(storage.known_story_ids())                        # never repeat an earlier story
+    items, reports = collect(sources, now, settings.window_days, settings.max_per_source, fetch, known)
+
+    # An event is shown once. Events already shown are set aside and used only if this
+    # edition would otherwise have none: an upcoming event is still worth a reminder.
+    seen_events = sorted((i for i in items if i.is_event and i.id in known), key=lambda i: i.published)
+    items = [i for i in items if not (i.is_event and i.id in known)]
 
     by_id = {source.id: source for source in sources}
     vectors = embedder.embed([f"{item.title}. {item.text}" for item in items])
@@ -156,6 +167,13 @@ def build_edition(now: datetime, settings: Settings, storage: Storage, embedder:
     stories = [make_story(item, source, category, needs_review, vector, settings, call)
                for item, source, category, needs_review, vector
                in choose_for_edition(candidates, settings.max_per_category, settings.spread_days)]
+
+    if seen_events and not any(story["category"] == "events" for story in stories):
+        again = seen_events[:REPEATED_EVENTS]
+        for item, vector in zip(again, embedder.embed([f"{i.title}. {i.text}" for i in again])):
+            story = make_story(item, by_id[item.source_id], "events", False, vector, settings, call)
+            story["id"] = f"{story['id']}-{date}"          # a new card; the first one stays in its own edition
+            stories.append(story)
 
     storage.save_edition(date, generator.model_label(settings),
                          [report.__dict__ for report in reports], stories)

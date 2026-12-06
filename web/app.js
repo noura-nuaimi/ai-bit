@@ -66,8 +66,11 @@ function readSnapshot() {
 
 // ---- loading ---------------------------------------------------------------------
 
+let loadedAt = 0;
+
 async function load(date) {
   const wanted = date || null;
+  if (!wanted) loadedAt = Date.now();
   if (wanted && editions.has(wanted)) {          // show the copy we already have, then refresh it
     view = editions.get(wanted);
     render();
@@ -451,14 +454,11 @@ $('rewards-btn').onclick = async () => {
 async function openSources() {
   const status = await api.status();
   const mark = (allowed) => el('td', { class: allowed ? 'yes' : 'no' }, allowed ? 'Yes' : 'No');
-  const lastRun = Object.fromEntries(status.last_run.map((r) => [r.source_id, r]));
   const table = el('table', { class: 'sources-table' },
-    el('tr', {}, ...['Source', 'Licence', 'Excerpt', 'Summary', 'Quiz', 'Kept today', 'Evidence'].map((h) => el('th', {}, h))),
+    el('tr', {}, ...['Source', 'Licence', 'Excerpt', 'Summary', 'Quiz', 'Evidence'].map((h) => el('th', {}, h))),
     ...status.sources.map((s) => {
-      const run = lastRun[s.id];
-      const today = !run ? '–' : run.status === 'error' ? 'Error' : `${run.kept} kept of ${run.returned} in feed`;
       return el('tr', {}, el('td', {}, `${s.name} (${s.region})`), el('td', {}, s.licence),
-        mark(s.allow_excerpt), mark(s.allow_summary), mark(s.allow_quiz), el('td', {}, today),
+        mark(s.allow_excerpt), mark(s.allow_summary), mark(s.allow_quiz),
         el('td', {}, el('a', { href: s.access_evidence, target: '_blank', rel: 'noopener' }, 'access'), ' · ',
           el('a', { href: s.reuse_evidence, target: '_blank', rel: 'noopener' }, 'reuse')));
     }));
@@ -470,7 +470,7 @@ async function openSources() {
       ...cats.map((c) => el('td', {}, e.categories[c] ? `${e.categories[c].stories} (${e.categories[c].quizzes} quiz)` : '0')))));
   openDialog('Where the news comes from', 'Sources and permissions', 'wide',
     el('p', { class: 'dialog-description' },
-      `AIbit only reads the feeds and APIs listed here, and each publisher's terms decide what it may show. \u201cKept today\u201d is how many of the items in a feed were about AI, from the last 7 days and not shown before; an edition then takes at most 5 per category. Language model: ${status.model.message}.`),
+      `AIbit only reads the feeds and APIs listed here, and each publisher's terms decide what it may show. An edition takes at most 5 stories per category. Language model: ${status.model.message}.`),
     el('div', { class: 'sources-wrap' }, table),
     el('h3', { class: 'dialog-subtitle' }, 'What each edition contained'),
     el('div', { class: 'sources-wrap' }, editionsTable));
@@ -573,7 +573,7 @@ async function openPilot() {
   if (form.challenge.length < 3) { rateStories(form, result); return; }
   openDialog('Pilot study · part 1 of 2', 'The 5-minute challenge', 'pilot',
     el('p', { class: 'dialog-description' },
-      'You will get 3 short stories from 3 different topics, each with one question. Read, answer, next. A timer runs from the moment you tap Start, so begin when you have a few quiet minutes.'),
+      'You will get 3 short stories from 3 different topics, each with one question. Read the story first: it is hidden when the question appears. A timer runs from the moment you tap Start, so begin when you have a few quiet minutes.'),
     el('div', { class: 'dialog-actions' },
       el('button', { class: 'feature-button primary', onclick: () => runChallenge(form, result, 0, Date.now()) }, 'Start')));
 }
@@ -598,11 +598,16 @@ function runChallenge(form, result, index, startedAt) {
     result.task_seconds = Math.round((Date.now() - startedAt) / 1000);
     rateStories(form, result);
   };
+  const brief = el('p', { class: 'news-brief' }, story.brief);
+  const detail = story.detail
+    ? el('details', { class: 'pilot-detail' }, el('summary', {}, 'Read more from the source'), el('p', {}, story.detail)) : null;
   const ask = el('button', { class: 'feature-button primary', onclick: async () => {
     try {
       if (!story.read) { const read = await api.read(story.id); renderProgress(read.progress); }
     } catch (error) { feedback.textContent = error.message; return; }
     ask.hidden = true;
+    brief.remove();                           // the question is answered from memory, not by looking it up
+    if (detail) detail.remove();
     if (story.quiz.finished) { feedback.textContent = 'You already answered this one.'; next.hidden = false; return; }
     question.replaceChildren(el('strong', {}, story.quiz.question), ...story.quiz.options.map((text, choice) =>
       el('button', { class: 'quiz-option', onclick: async (event) => {
@@ -623,8 +628,7 @@ function runChallenge(form, result, index, startedAt) {
   } }, 'I have read it · show the question');
   openDialog(`Story ${index + 1} of 3`, story.title, 'pilot',
     el('div', { class: 'pilot-top' }, el('span', { class: 'news-cat-tag' }, view.categories[story.category]), clock),
-    el('p', { class: 'news-brief' }, story.brief),
-    story.detail ? el('details', { class: 'pilot-detail' }, el('summary', {}, 'Read more from the source'), el('p', {}, story.detail)) : '',
+    brief, detail || '',
     ask, question, feedback, el('div', { class: 'dialog-actions' }, next));
   $('feature-dialog').querySelector('.dialog-close').hidden = true;      // closing would spoil the timing
 }
@@ -805,5 +809,16 @@ async function start() {
   if (hosted) await startHosted(config.firebase);
   else load();
 }
+
+// A phone or a Mac keeps the app open in the background for days. When the reader
+// comes back after a while, fetch the newest edition instead of showing yesterday's screen.
+function refreshIfStale() {
+  if (document.visibilityState !== 'visible' || !view || !loadedAt) return;
+  if (Date.now() - loadedAt < 5 * 60 * 1000) return;
+  editions.clear();
+  load();
+}
+document.addEventListener('visibilitychange', refreshIfStale);   // phone: the app comes back to the screen
+window.addEventListener('focus', refreshIfStale);                // Mac: the window is clicked again
 
 start();

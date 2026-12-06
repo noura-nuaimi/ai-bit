@@ -2,7 +2,7 @@
 
     python -m evaluation.score
 
-Reads evaluation/data/items.json, labels_rater1.csv, labels_rater2.csv (optional)
+Reads evaluation/data/items.json, labels.csv
 and pilot_results.json (optional), and writes evaluation/data/results.md and results.json.
 """
 import csv
@@ -19,7 +19,7 @@ from aibit.embeddings import MiniLMEmbedder
 from aibit.config import get_settings
 from aibit.classifier import CATEGORY_DESCRIPTIONS
 
-from .stats import cohen_kappa, rate, show
+from .stats import rate, show
 
 DATA = Path(__file__).parent / "data"
 YES, NO = {"yes", "y", "1", "true"}, {"no", "n", "0", "false"}
@@ -44,21 +44,10 @@ def judged(labels: dict, key: str) -> dict[str, bool]:
     return {story: row[key] for story, row in labels.items() if row[key] is not None}
 
 
-def faithfulness(first: dict, second: dict | None, key: str) -> dict:
-    """Share judged correct by rater 1, plus agreement with rater 2 when there is one.
-
-    When both raters judged an item, it counts as correct only if both said yes."""
-    one = judged(first, key)
-    result = {"rater1": rate(sum(one.values()), len(one))}
-    if second:
-        two = judged(second, key)
-        both = sorted(set(one) & set(two))
-        if both:
-            a, b = [one[i] for i in both], [two[i] for i in both]
-            result["both_raters"] = rate(sum(x and y for x, y in zip(a, b)), len(both))
-            result["agreement"] = sum(x == y for x, y in zip(a, b)) / len(both)
-            result["kappa"] = round(cohen_kappa(a, b), 2)
-    return result
+def faithfulness(labels: dict, key: str) -> dict:
+    """Share of the rated items that were judged correct."""
+    answers = judged(labels, key)
+    return rate(sum(answers.values()), len(answers))
 
 
 def classifier_scores(items: list[dict], labels: dict, categories: list[str]) -> dict:
@@ -142,10 +131,7 @@ def pilot_scores(pilot: dict) -> dict:
 def main() -> None:
     data = json.loads((DATA / "items.json").read_text())
     items = [i for i in data["items"] if not i["is_event"]]
-    first = read_sheet(DATA / "labels_rater1.csv")
-    second = read_sheet(DATA / "labels_rater2.csv") if (DATA / "labels_rater2.csv").exists() else None
-    if second and not any(row["summary"] is not None or row["quiz"] is not None for row in second.values()):
-        second = None                                       # the second sheet was not filled in
+    first = read_sheet(DATA / "labels.csv")
 
     with_summary = [i for i in items if i["brief_origin"] == "model"]
     with_quiz = [i for i in items if i["question"]]
@@ -158,8 +144,8 @@ def main() -> None:
             "quizzes_withheld_by_the_validator": rate(len(with_summary) - len(with_quiz), len(with_summary)),
             "model_calls_that_failed": rate(len(attempted) - len(with_summary), len(attempted)),
         },
-        "summaries_faithful": faithfulness(first, second, "summary"),
-        "quizzes_valid": faithfulness(first, second, "quiz"),
+        "summaries_faithful": faithfulness(first, "summary"),
+        "quizzes_valid": faithfulness(first, "quiz"),
         "classifier": classifier_scores(items, first, list(data["categories"])),
         "simulated_readers": simulated_readers(items),
     }
@@ -174,10 +160,7 @@ def main() -> None:
              "## Criterion 1: summaries and quizzes reflect the source (target 90%)"]
     for name, key in (("Summaries judged faithful", "summaries_faithful"), ("Quizzes judged valid", "quizzes_valid")):
         block = results[key]
-        lines.append(f"- {name}, rater 1: {show(block['rater1'])}")
-        if "both_raters" in block:
-            lines.append(f"  - both raters said yes: {show(block['both_raters'])}; "
-                         f"raters agreed on {block['agreement']:.0%} of items, Cohen's kappa {block['kappa']}")
+        lines.append(f"- {name}: {show(block)}")
     auto = results["automatic"]
     lines += [f"- Evidence quote found word for word in the source: {show(auto['evidence_quote_found_in_source'])}",
               f"- Quizzes the validator withheld before display: {show(auto['quizzes_withheld_by_the_validator'])}",

@@ -1,0 +1,1170 @@
+{
+ "note": "First attempt of every reader who completed the pilot on 6 December 2026. Readers who only signed in are left out. The author's own account is not included.",
+ "readers": [
+  {
+   "reader": "R1",
+   "xp": 36,
+   "streak": 1,
+   "interests": [],
+   "pilot": {
+    "answers": {
+     "quizzes": 5,
+     "easy": 5,
+     "again": 5,
+     "summaries": 5
+    },
+    "useful_for_you": 3,
+    "for_you": [
+     "e3da7edc78ad1d02",
+     "fc1b6d82c4328199",
+     "4f74d0be62886077",
+     "b03f831c5dd10aec",
+     "c466e5a095bd0d05",
+     "cf819c85012c7952"
+    ],
+    "task_seconds": 37,
+    "task_stories": [
+     "6467cdc6d8cce07c",
+     "d53d0c87821ba9e2",
+     "7645bfdc3182afcd"
+    ],
+    "task_categories": [
+     "arabworld",
+     "global",
+     "research"
+    ],
+    "date": "2026-12-06",
+    "useful_newest": 4,
+    "ratings": {
+     "449d84f70bd001f1": true,
+     "4f74d0be62886077": true,
+     "cf819c85012c7952": false,
+     "fc1b6d82c4328199": true,
+     "b03f831c5dd10aec": false,
+     "e3da7edc78ad1d02": false,
+     "c466e5a095bd0d05": true
+    },
+    "newest": [
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "c466e5a095bd0d05",
+     "449d84f70bd001f1",
+     "cf819c85012c7952",
+     "fc1b6d82c4328199"
+    ]
+   },
+   "activity": {
+    "reads": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "at": "2026-12-06T07:39:35.670420+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "at": "2026-12-06T07:40:01.380250+00:00"
+     },
+     {
+      "story_id": "c466e5a095bd0d05",
+      "at": "2026-12-06T07:34:01.514461+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "at": "2026-12-06T07:34:58.228504+00:00"
+     },
+     {
+      "story_id": "d53d0c87821ba9e2",
+      "at": "2026-12-06T07:39:51.081146+00:00"
+     },
+     {
+      "story_id": "e3da7edc78ad1d02",
+      "at": "2026-12-06T07:37:22.272871+00:00"
+     },
+     {
+      "story_id": "fc1b6d82c4328199",
+      "at": "2026-12-06T07:37:12.940613+00:00"
+     }
+    ],
+    "quiz": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 1,
+      "correct": false,
+      "at": "2026-12-06T07:39:39.465022+00:00"
+     },
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 2,
+      "correct": true,
+      "at": "2026-12-06T07:39:43.888719+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 1,
+      "correct": false,
+      "at": "2026-12-06T07:40:04.613225+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 2,
+      "correct": true,
+      "at": "2026-12-06T07:40:07.837201+00:00"
+     },
+     {
+      "story_id": "d53d0c87821ba9e2",
+      "attempt": 1,
+      "correct": false,
+      "at": "2026-12-06T07:39:54.501619+00:00"
+     },
+     {
+      "story_id": "d53d0c87821ba9e2",
+      "attempt": 2,
+      "correct": false,
+      "at": "2026-12-06T07:39:57.694678+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "reader": "R2",
+   "xp": 31,
+   "streak": 1,
+   "interests": [
+    "arabworld",
+    "events"
+   ],
+   "pilot": {
+    "answers": {
+     "quizzes": 5,
+     "easy": 5,
+     "again": 5,
+     "summaries": 5
+    },
+    "useful_for_you": 3,
+    "task_seconds": 153,
+    "for_you": [
+     "e3da7edc78ad1d02",
+     "4f74d0be62886077",
+     "cf819c85012c7952",
+     "0570f5801e9a5d0c",
+     "b03f831c5dd10aec",
+     "449d84f70bd001f1"
+    ],
+    "task_stories": [
+     "cf819c85012c7952",
+     "6467cdc6d8cce07c",
+     "7645bfdc3182afcd"
+    ],
+    "date": "2026-12-06",
+    "task_categories": [
+     "arabworld",
+     "global",
+     "research"
+    ],
+    "useful_newest": 4,
+    "ratings": {
+     "4f74d0be62886077": false,
+     "fc1b6d82c4328199": true,
+     "449d84f70bd001f1": true,
+     "c466e5a095bd0d05": true,
+     "b03f831c5dd10aec": false,
+     "e3da7edc78ad1d02": false,
+     "cf819c85012c7952": true,
+     "0570f5801e9a5d0c": true
+    },
+    "newest": [
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "c466e5a095bd0d05",
+     "449d84f70bd001f1",
+     "cf819c85012c7952",
+     "fc1b6d82c4328199"
+    ]
+   },
+   "activity": {
+    "reads": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "at": "2026-12-06T08:47:19.972247+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "at": "2026-12-06T08:48:08.200656+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "at": "2026-12-06T08:46:18.769473+00:00"
+     }
+    ],
+    "quiz": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:48:02.829614+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:48:38.776549+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:46:44.246811+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "reader": "R3",
+   "xp": 31,
+   "streak": 1,
+   "interests": [
+    "arabworld",
+    "events",
+    "tools",
+    "trends"
+   ],
+   "pilot": {
+    "answers": {
+     "quizzes": 5,
+     "easy": 5,
+     "again": 5,
+     "summaries": 5
+    },
+    "useful_for_you": 6,
+    "for_you": [
+     "c466e5a095bd0d05",
+     "0570f5801e9a5d0c",
+     "cf819c85012c7952",
+     "ef1f8ac421511ef3",
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02"
+    ],
+    "task_seconds": 164,
+    "task_stories": [
+     "cf819c85012c7952",
+     "6467cdc6d8cce07c",
+     "7645bfdc3182afcd"
+    ],
+    "task_categories": [
+     "arabworld",
+     "global",
+     "research"
+    ],
+    "date": "2026-12-06",
+    "useful_newest": 6,
+    "ratings": {
+     "4f74d0be62886077": true,
+     "fc1b6d82c4328199": true,
+     "449d84f70bd001f1": true,
+     "c466e5a095bd0d05": true,
+     "e3da7edc78ad1d02": true,
+     "cf819c85012c7952": true,
+     "ef1f8ac421511ef3": true,
+     "0570f5801e9a5d0c": true
+    },
+    "newest": [
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "c466e5a095bd0d05",
+     "449d84f70bd001f1",
+     "cf819c85012c7952",
+     "fc1b6d82c4328199"
+    ]
+   },
+   "activity": {
+    "reads": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "at": "2026-12-06T07:31:43.260532+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "at": "2026-12-06T07:32:39.098361+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "at": "2026-12-06T07:30:38.621036+00:00"
+     }
+    ],
+    "quiz": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T07:31:57.092377+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T07:32:45.230129+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T07:30:45.673567+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "reader": "R4",
+   "xp": 31,
+   "streak": 1,
+   "interests": [
+    "arabworld",
+    "events",
+    "global",
+    "tools",
+    "trends"
+   ],
+   "pilot": {
+    "answers": {
+     "quizzes": 4,
+     "easy": 4,
+     "again": 5,
+     "summaries": 4
+    },
+    "useful_for_you": 4,
+    "task_seconds": 40,
+    "for_you": [
+     "cf819c85012c7952",
+     "4f74d0be62886077",
+     "0570f5801e9a5d0c",
+     "e3da7edc78ad1d02",
+     "ef1f8ac421511ef3",
+     "b03f831c5dd10aec"
+    ],
+    "task_stories": [
+     "cf819c85012c7952",
+     "6467cdc6d8cce07c",
+     "7645bfdc3182afcd"
+    ],
+    "date": "2026-12-06",
+    "task_categories": [
+     "arabworld",
+     "global",
+     "research"
+    ],
+    "useful_newest": 2,
+    "ratings": {
+     "4f74d0be62886077": false,
+     "fc1b6d82c4328199": false,
+     "449d84f70bd001f1": true,
+     "c466e5a095bd0d05": false,
+     "b03f831c5dd10aec": true,
+     "e3da7edc78ad1d02": true,
+     "cf819c85012c7952": false,
+     "ef1f8ac421511ef3": true,
+     "0570f5801e9a5d0c": true
+    },
+    "newest": [
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "c466e5a095bd0d05",
+     "449d84f70bd001f1",
+     "cf819c85012c7952",
+     "fc1b6d82c4328199"
+    ]
+   },
+   "activity": {
+    "reads": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "at": "2026-12-06T09:00:44.724586+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "at": "2026-12-06T09:00:56.549125+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "at": "2026-12-06T09:00:34.619842+00:00"
+     }
+    ],
+    "quiz": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T09:00:51.429125+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T09:01:01.136520+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T09:00:38.441113+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "reader": "R5",
+   "xp": 31,
+   "streak": 1,
+   "interests": [
+    "arabworld",
+    "enterprise",
+    "global",
+    "trends"
+   ],
+   "pilot": {
+    "answers": {
+     "quizzes": 5,
+     "easy": 5,
+     "again": 4,
+     "summaries": 4
+    },
+    "useful_for_you": 5,
+    "for_you": [
+     "0570f5801e9a5d0c",
+     "cf819c85012c7952",
+     "ef1f8ac421511ef3",
+     "e3da7edc78ad1d02",
+     "4f74d0be62886077",
+     "b03f831c5dd10aec"
+    ],
+    "task_seconds": 169,
+    "task_stories": [
+     "cf819c85012c7952",
+     "6467cdc6d8cce07c",
+     "7645bfdc3182afcd"
+    ],
+    "task_categories": [
+     "arabworld",
+     "global",
+     "research"
+    ],
+    "date": "2026-12-06",
+    "useful_newest": 4,
+    "ratings": {
+     "4f74d0be62886077": true,
+     "fc1b6d82c4328199": false,
+     "b03f831c5dd10aec": false,
+     "c466e5a095bd0d05": true,
+     "e3da7edc78ad1d02": true,
+     "449d84f70bd001f1": false,
+     "cf819c85012c7952": true,
+     "ef1f8ac421511ef3": true,
+     "0570f5801e9a5d0c": true
+    },
+    "newest": [
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "c466e5a095bd0d05",
+     "449d84f70bd001f1",
+     "cf819c85012c7952",
+     "fc1b6d82c4328199"
+    ]
+   },
+   "activity": {
+    "reads": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "at": "2026-12-06T08:13:25.292862+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "at": "2026-12-06T08:14:34.873587+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "at": "2026-12-06T08:12:33.396583+00:00"
+     }
+    ],
+    "quiz": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:13:42.899610+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:14:40.303935+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:12:41.749454+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "reader": "R6",
+   "xp": 37,
+   "streak": 1,
+   "interests": [
+    "arabworld",
+    "global",
+    "trends"
+   ],
+   "pilot": {
+    "answers": {
+     "quizzes": 5,
+     "easy": 5,
+     "again": 5,
+     "summaries": 5
+    },
+    "useful_for_you": 6,
+    "task_seconds": 32,
+    "for_you": [
+     "0570f5801e9a5d0c",
+     "ef1f8ac421511ef3",
+     "cf819c85012c7952",
+     "e3da7edc78ad1d02",
+     "fc1b6d82c4328199",
+     "b03f831c5dd10aec"
+    ],
+    "task_stories": [
+     "cf819c85012c7952",
+     "6467cdc6d8cce07c",
+     "7645bfdc3182afcd"
+    ],
+    "date": "2026-12-06",
+    "task_categories": [
+     "arabworld",
+     "global",
+     "research"
+    ],
+    "useful_newest": 6,
+    "ratings": {
+     "4f74d0be62886077": true,
+     "fc1b6d82c4328199": true,
+     "449d84f70bd001f1": true,
+     "c466e5a095bd0d05": true,
+     "b03f831c5dd10aec": true,
+     "e3da7edc78ad1d02": true,
+     "cf819c85012c7952": true,
+     "ef1f8ac421511ef3": true,
+     "0570f5801e9a5d0c": true
+    },
+    "newest": [
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "c466e5a095bd0d05",
+     "449d84f70bd001f1",
+     "cf819c85012c7952",
+     "fc1b6d82c4328199"
+    ]
+   },
+   "activity": {
+    "reads": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "at": "2026-12-06T08:41:27.367010+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "at": "2026-12-06T08:41:38.239174+00:00"
+     },
+     {
+      "story_id": "8f816493f4126f65",
+      "at": "2026-12-06T08:40:37.347380+00:00"
+     },
+     {
+      "story_id": "cb268dfcb2ffdabc",
+      "at": "2026-12-06T08:40:17.839798+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "at": "2026-12-06T08:41:15.436177+00:00"
+     }
+    ],
+    "quiz": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:41:31.569993+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:41:42.074625+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:41:20.079829+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "reader": "R7",
+   "xp": 38,
+   "streak": 1,
+   "interests": [
+    "arabworld",
+    "global"
+   ],
+   "pilot": {
+    "answers": {
+     "quizzes": 5,
+     "easy": 5,
+     "again": 4,
+     "summaries": 5
+    },
+    "useful_for_you": 4,
+    "task_seconds": 53,
+    "for_you": [
+     "0570f5801e9a5d0c",
+     "cf819c85012c7952",
+     "ef1f8ac421511ef3",
+     "e3da7edc78ad1d02",
+     "4f74d0be62886077",
+     "b03f831c5dd10aec"
+    ],
+    "task_stories": [
+     "6467cdc6d8cce07c",
+     "d53d0c87821ba9e2",
+     "7645bfdc3182afcd"
+    ],
+    "date": "2026-12-06",
+    "task_categories": [
+     "arabworld",
+     "global",
+     "research"
+    ],
+    "useful_newest": 2,
+    "ratings": {
+     "4f74d0be62886077": false,
+     "fc1b6d82c4328199": true,
+     "449d84f70bd001f1": false,
+     "c466e5a095bd0d05": false,
+     "b03f831c5dd10aec": true,
+     "e3da7edc78ad1d02": false,
+     "cf819c85012c7952": true,
+     "ef1f8ac421511ef3": true,
+     "0570f5801e9a5d0c": true
+    },
+    "newest": [
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "c466e5a095bd0d05",
+     "449d84f70bd001f1",
+     "cf819c85012c7952",
+     "fc1b6d82c4328199"
+    ]
+   },
+   "activity": {
+    "reads": [
+     {
+      "story_id": "0570f5801e9a5d0c",
+      "at": "2026-12-06T08:46:15.697000+00:00"
+     },
+     {
+      "story_id": "44585eb0bdb4acc8",
+      "at": "2026-12-06T08:46:46.310857+00:00"
+     },
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "at": "2026-12-06T08:47:21.553373+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "at": "2026-12-06T08:47:58.103580+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "at": "2026-12-06T08:46:05.474715+00:00"
+     },
+     {
+      "story_id": "d53d0c87821ba9e2",
+      "at": "2026-12-06T08:47:44.193458+00:00"
+     }
+    ],
+    "quiz": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 1,
+      "correct": false,
+      "at": "2026-12-06T08:47:33.068686+00:00"
+     },
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 2,
+      "correct": true,
+      "at": "2026-12-06T08:47:39.262366+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:48:05.917677+00:00"
+     },
+     {
+      "story_id": "d53d0c87821ba9e2",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T08:47:53.768968+00:00"
+     }
+    ]
+   }
+  },
+  {
+   "reader": "R8",
+   "xp": 67,
+   "streak": 1,
+   "interests": [
+    "arabworld",
+    "trends"
+   ],
+   "pilot": {
+    "answers": {
+     "quizzes": 5,
+     "easy": 4,
+     "again": 4,
+     "summaries": 5
+    },
+    "useful_for_you": 5,
+    "task_seconds": 173,
+    "for_you": [
+     "cf819c85012c7952",
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "fc1b6d82c4328199",
+     "ef1f8ac421511ef3",
+     "b03f831c5dd10aec"
+    ],
+    "task_stories": [
+     "6467cdc6d8cce07c",
+     "d53d0c87821ba9e2",
+     "7645bfdc3182afcd"
+    ],
+    "date": "2026-12-06",
+    "task_categories": [
+     "arabworld",
+     "global",
+     "research"
+    ],
+    "useful_newest": 5,
+    "ratings": {
+     "4f74d0be62886077": true,
+     "fc1b6d82c4328199": true,
+     "449d84f70bd001f1": false,
+     "c466e5a095bd0d05": true,
+     "b03f831c5dd10aec": false,
+     "e3da7edc78ad1d02": true,
+     "cf819c85012c7952": true,
+     "ef1f8ac421511ef3": true
+    },
+    "newest": [
+     "4f74d0be62886077",
+     "e3da7edc78ad1d02",
+     "c466e5a095bd0d05",
+     "449d84f70bd001f1",
+     "cf819c85012c7952",
+     "fc1b6d82c4328199"
+    ]
+   },
+   "activity": {
+    "reads": [
+     {
+      "story_id": "4f74d0be62886077",
+      "at": "2026-12-06T09:56:34.158579+00:00"
+     },
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "at": "2026-12-06T10:00:26.040396+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "at": "2026-12-06T10:02:42.001228+00:00"
+     },
+     {
+      "story_id": "b03f831c5dd10aec",
+      "at": "2026-12-06T09:58:49.627970+00:00"
+     },
+     {
+      "story_id": "b78ed7279615d4cd-2026-12-06",
+      "at": "2026-12-06T09:59:32.176896+00:00"
+     },
+     {
+      "story_id": "c466e5a095bd0d05",
+      "at": "2026-12-06T09:56:47.242767+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "at": "2026-12-06T09:57:28.212462+00:00"
+     },
+     {
+      "story_id": "d53d0c87821ba9e2",
+      "at": "2026-12-06T10:01:13.151729+00:00"
+     },
+     {
+      "story_id": "e3da7edc78ad1d02",
+      "at": "2026-12-06T09:56:50.288199+00:00"
+     },
+     {
+      "story_id": "ef1f8ac421511ef3",
+      "at": "2026-12-06T09:57:17.993919+00:00"
+     },
+     {
+      "story_id": "fc1b6d82c4328199",
+      "at": "2026-12-06T09:58:08.046850+00:00"
+     }
+    ],
+    "quiz": [
+     {
+      "story_id": "6467cdc6d8cce07c",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T10:00:50.270194+00:00"
+     },
+     {
+      "story_id": "7645bfdc3182afcd",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T10:02:50.063035+00:00"
+     },
+     {
+      "story_id": "b03f831c5dd10aec",
+      "attempt": 1,
+      "correct": false,
+      "at": "2026-12-06T09:59:10.208076+00:00"
+     },
+     {
+      "story_id": "b03f831c5dd10aec",
+      "attempt": 2,
+      "correct": true,
+      "at": "2026-12-06T09:59:19.159284+00:00"
+     },
+     {
+      "story_id": "cf819c85012c7952",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T09:57:53.666798+00:00"
+     },
+     {
+      "story_id": "d53d0c87821ba9e2",
+      "attempt": 1,
+      "correct": true,
+      "at": "2026-12-06T10:02:20.589869+00:00"
+     }
+    ]
+   }
+  }
+ ],
+ "editions": [
+  {
+   "date": "2026-11-30",
+   "stories": 25,
+   "summaries": 7,
+   "quizzes": 7,
+   "categories": {
+    "events": {
+     "stories": 5,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "research": {
+     "stories": 4,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "tools": {
+     "stories": 5,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "trends": {
+     "stories": 4,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "arabworld": {
+     "stories": 4,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "global": {
+     "stories": 2,
+     "summaries": 1,
+     "quizzes": 1
+    },
+    "enterprise": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    }
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "stories": 19,
+   "summaries": 6,
+   "quizzes": 6,
+   "categories": {
+    "events": {
+     "stories": 3,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "research": {
+     "stories": 4,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "trends": {
+     "stories": 2,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "tools": {
+     "stories": 5,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "arabworld": {
+     "stories": 3,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "global": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "enterprise": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    }
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "stories": 16,
+   "summaries": 4,
+   "quizzes": 4,
+   "categories": {
+    "events": {
+     "stories": 2,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "research": {
+     "stories": 4,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "trends": {
+     "stories": 2,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "tools": {
+     "stories": 5,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "enterprise": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "arabworld": {
+     "stories": 1,
+     "summaries": 1,
+     "quizzes": 1
+    },
+    "global": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    }
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "stories": 18,
+   "summaries": 4,
+   "quizzes": 4,
+   "categories": {
+    "events": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "research": {
+     "stories": 5,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "arabworld": {
+     "stories": 2,
+     "summaries": 1,
+     "quizzes": 1
+    },
+    "tools": {
+     "stories": 5,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "trends": {
+     "stories": 3,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "enterprise": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "global": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    }
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "stories": 19,
+   "summaries": 4,
+   "quizzes": 4,
+   "categories": {
+    "events": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "tools": {
+     "stories": 5,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "enterprise": {
+     "stories": 2,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "trends": {
+     "stories": 3,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "arabworld": {
+     "stories": 2,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "research": {
+     "stories": 5,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "global": {
+     "stories": 1,
+     "summaries": 1,
+     "quizzes": 1
+    }
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "stories": 17,
+   "summaries": 3,
+   "quizzes": 3,
+   "categories": {
+    "events": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "research": {
+     "stories": 5,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "tools": {
+     "stories": 5,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "enterprise": {
+     "stories": 2,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "global": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "trends": {
+     "stories": 2,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "arabworld": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    }
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "stories": 16,
+   "summaries": 4,
+   "quizzes": 4,
+   "categories": {
+    "events": {
+     "stories": 2,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "tools": {
+     "stories": 5,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "research": {
+     "stories": 5,
+     "summaries": 3,
+     "quizzes": 3
+    },
+    "global": {
+     "stories": 1,
+     "summaries": 1,
+     "quizzes": 1
+    },
+    "enterprise": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "trends": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    },
+    "arabworld": {
+     "stories": 1,
+     "summaries": 0,
+     "quizzes": 0
+    }
+   }
+  }
+ ]
+}
